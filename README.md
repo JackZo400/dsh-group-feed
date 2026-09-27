@@ -1,12 +1,18 @@
 # dsh-group-feed
 
-给 [DeepSeek Harness](https://github.com/deepseek-ai)（dsh）的**群聊上下文投喂**插件：
+[English](README.en.md) | 简体中文
+
+给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（dsh）的**群聊上下文投喂**插件：
 让 Agent 在群里不当聋子，又不用为群里每一句话醒一次。
 
 它不是又一个"聊天机器人记忆"，它管的是**钱**和**上下文**这两笔账——群里绝大多数消息
 根本不是对 Agent 说的，处理它们的方式决定了这个 Agent 是"接得上话"还是"答得驴唇不对马嘴"。
 
-## 不这么做，会怎样
+---
+
+## 为什么需要它
+
+**不这么做，会怎样**
 
 只有两种结局，都在线上见过：
 
@@ -20,6 +26,14 @@
 而且它会在没人跟它说话的时候自说自话。
 
 这个插件走第三条路：**非 @ 的消息攒着，攒成一段，用零 token 的方式挂进那个会话的上下文。**
+
+## 安装
+
+```bash
+dsh plugin --profile web add github:JackZo400/dsh-group-feed
+```
+
+配置抄 `cordis.patch.yml` 里那份就行。
 
 ## 两个机制
 
@@ -57,14 +71,6 @@
 - **不到 40 字**的会话（就一两句寒暄）不花摘要钱，直接开新会话——它本来也没什么可留下的。
 - **出口还没挂上**的时候（一个会话都看不见），这次日结直接跳过，连日期都不记：
   记了就等于白白跳过一天，等你的通道插件起来时，今天这份已经"做过了"。
-
-## 装
-
-```bash
-dsh plugin --profile web add github:JackZo400/dsh-group-feed
-```
-
-配置抄 `cordis.patch.yml` 里那份就行。
 
 ## 通道插件怎么接进来
 
@@ -178,21 +184,6 @@ MIT © 2026 JackZo400
 
 ---
 
-## English (short)
+## English
 
-**dsh-group-feed** — group-chat context feeding for
-[DeepSeek Harness](https://github.com/deepseek-ai).
-
-An agent in a group chat only wakes when mentioned, so it has no idea what was just
-being discussed. Feeding every message to the model costs ~30x more than it's worth.
-
-This plugin batches non-mention messages (25 messages or 40 minutes) and **injects them
-into the session context without waking the model** — zero tokens, the agent reads them
-next time it is actually mentioned. Once a day it summarizes each session to
-`digest/<date>.md` and starts a fresh session; **a session whose summary failed is never
-cleared** (losing words is worse than skipping a day).
-
-Channel-agnostic: it knows nothing about QQ/Discord/Telegram. A channel plugin calls
-`note(key, who, text)` and provides a `groupFeedSink` service (`inject` / `pending` /
-`reset` / `keys` / `transcript`) that knows how to reach that session. Pure logic lives
-in `src/`, with clock, inject, summarize and reset all injectable. MIT licensed.
+→ Full English README: [README.en.md](README.en.md)
