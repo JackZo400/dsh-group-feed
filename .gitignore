@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+# 插件自己的运行数据：状态文件 + 日结文件（别人的部署里不该进版本库）
+.group-feed/
+*.log

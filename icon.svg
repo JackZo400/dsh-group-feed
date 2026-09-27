@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Group Feed">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4fd1c5"/>
+      <stop offset="1" stop-color="#5b8cff"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0f1622"/>
+  <!-- 群里飘着的三句话（被攒起来的那批） -->
+  <g fill="url(#g)">
+    <rect x="10" y="15" width="30" height="5" rx="2.5" opacity="0.55"/>
+    <rect x="10" y="25" width="38" height="5" rx="2.5" opacity="0.8"/>
+    <rect x="10" y="35" width="24" height="5" rx="2.5"/>
+  </g>
+  <!-- 攒批的那道闸 / 一段投喂 -->
+  <path d="M11 45h20l6 6v-6h4" fill="none" stroke="url(#g)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 日结：每天一次 -->
+  <circle cx="47" cy="46" r="9" fill="none" stroke="#eaf1ff" stroke-width="2.6"/>
+  <path d="M47 41v5.5l3.5 2.4" fill="none" stroke="#eaf1ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

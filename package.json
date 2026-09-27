@@ -1,0 +1,51 @@
+{
+  "name": "dsh-group-feed",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "给 dsh 的群聊上下文投喂：非 @ 的消息零成本攒批挂进会话上下文，每天定时把每个会话日结成 markdown 再开新会话（摘要失败的不清）。",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "group",
+    "context",
+    "digest",
+    "chatbot",
+    "inject",
+    "qq",
+    "discord",
+    "telegram"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JackZo400/dsh-group-feed.git"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./buffer": "./src/buffer.js",
+    "./digest": "./src/digest.js",
+    "./package.json": "./package.json"
+  },
+  "icon": "./icon.svg",
+  "meta": {
+    "title": "Group Feed",
+    "description": "群聊攒批投喂 + 每日日结：不唤醒模型也能让 Agent 知道群里在聊什么"
+  },
+  "files": [
+    "index.js",
+    "src",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node test/selftest.mjs && node test/plugin-selftest.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

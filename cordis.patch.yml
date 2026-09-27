@@ -1,0 +1,52 @@
+# dsh-group-feed 的示例配置（bundle patch）。
+#
+# 装完之后至少要确认两件事，不然它会安静地什么都不干：
+#   1. 通道插件把「投喂出口」注册成服务了（默认名 groupFeedSink，约定见 README）。
+#      没挂上不会报错 —— 消息照样攒着，只是投不出去。
+#   2. 摘要那一路通了：summary.apiKey（或者 GROUP_FEED_SUMMARY_KEY / DEEPSEEK_API_KEY）。
+#      **没配 key 也能跑**：日结文件照样写，但一个会话都不会清（故意的，见 README 的三条纪律）。
+- insert:
+    - id: group-feed
+      name: dsh-group-feed
+      config:
+        # 插件的目录：状态文件 state.json + 日结文件 digest/<日期>.md 都在这儿（会自动建）
+        dir: .group-feed
+        # 日结文件想放别处就写这里；留空 = <dir>/digest
+        # digestDir: ''
+
+        # 内部心跳间隔（秒）。攒批的判定精度本来就是分钟级，60 秒够用
+        tickSeconds: 60
+        # 自己起 setInterval。嵌进别人的进程、或者自检时手动推时间，就设 false
+        autoTick: true
+
+        # 从哪个 cordis 服务上取「投喂出口」（通道插件注册的那个）
+        sink: groupFeedSink
+
+        # —— 攒批投喂 ——
+        feed:
+          enabled: true
+          min: 25              # 攒够 25 条就投
+          windowMinutes: 40    # 或者最多等 40 分钟（可以是小数）
+          maxPending: 3        # 同一会话最多挂 3 段没被读到的，超了先攒着、等它读掉
+          textMax: 1200        # 一段最多 1200 字（超了只留最近的，丢最早的）
+          linesMax: 40         # 一段最多 40 条
+          bufferMax: 80        # 每个会话的缓存上限（超了丢最旧的）
+          lineMax: 200         # 单条消息落缓存前先掐到 200 字
+
+        # —— 每天日结 ——
+        digest:
+          enabled: true
+          at: '04:10'          # 每天 04:10（本地时间）把每个会话压成摘要再开新的
+          catchUpUntilHour: 8  # 到点没跑成，8 点之前补做；白天绝不补（怕清掉人正在用的会话）
+          minChars: 40         # 不到 40 字就不花摘要钱，直接开新会话
+
+        # —— 摘要模型（任何 OpenAI 兼容的 /chat/completions，不一定是 DeepSeek）——
+        summary:
+          baseUrl: https://api.deepseek.com
+          # 建议用环境变量，别把 key 写进配置文件：GROUP_FEED_SUMMARY_KEY
+          apiKey: ''
+          model: deepseek-chat
+          maxInputChars: 60000
+          maxTokens: 900
+          timeoutMs: 120000
+          # prompt: ''          # 摘要风格不满意就写自己的提示词（留空 = 内置那份）
