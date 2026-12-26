@@ -1,17 +1,13 @@
-> **暂停开发 / Development paused**
->
-> 因家庭原因暂时无法继续开发，等稳定后继续。
->
-> Development is temporarily paused for family reasons. It will resume once things settle.
-
----
-
 # dsh-group-feed
 
 [English](README.en.md) | 简体中文
 
+[安装](#安装) · [配置示例](cordis.patch.yml) · [消息缓冲](src/buffer.js) · [测试](#测试) · [许可证](LICENSE)
+
 给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（dsh）的**群聊上下文投喂**插件：
 让 Agent 在群里不当聋子，又不用为群里每一句话醒一次。
+
+> 先确认通道会调用 `groupFeed.note()`，并提供 `groupFeedSink` 或通过 `attach()` 接入。只装插件不会自动收到群消息。可用 `npm test` 检查分批和日结逻辑。
 
 它不是又一个"聊天机器人记忆"，它管的是**钱**和**上下文**这两笔账——群里绝大多数消息
 根本不是对 Agent 说的，处理它们的方式决定了这个 Agent 是"接得上话"还是"答得驴唇不对马嘴"。
@@ -191,7 +187,3 @@ node test/plugin-selftest.mjs   # 接线：假 ctx 把 apply() 跑一遍，验�
 MIT © 2026 JackZo400
 
 ---
-
-## English
-
-→ Full English README: [README.en.md](README.en.md)

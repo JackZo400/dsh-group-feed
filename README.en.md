@@ -2,9 +2,13 @@
 
 [简体中文](README.md) | English
 
+[Install](#install) · [Configuration sample](cordis.patch.yml) · [Message buffer](src/buffer.js) · [Tests](#tests) · [License](LICENSE)
+
 A **group-chat context feed** plugin for
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (dsh): it keeps the
 agent from being deaf in a group chat, without waking it for every message in the group.
+
+> The channel must call `groupFeed.note()` and supply `groupFeedSink` or register a sink with `attach()`. Installing this plugin alone will not collect messages. Run `npm test` to check batching and daily summaries.
 
 It is not yet another "chatbot memory". It manages two accounts: **money** and
 **context**. The overwhelming majority of group messages are not addressed to the agent at
